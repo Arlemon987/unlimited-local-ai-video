@@ -48,13 +48,21 @@ pre{background:#050812;border:1px solid var(--line);border-radius:16px;padding:1
 details{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:17px 19px;margin:11px 0}summary{font-weight:850;cursor:pointer}details p{color:var(--muted)}
 .share{display:flex;gap:11px;flex-wrap:wrap;margin-top:17px}footer{padding:44px 0 64px;border-top:1px solid var(--line);color:var(--muted)}
 .toc{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:12px;margin-top:24px}.toc a{background:rgba(19,26,48,.72);border:1px solid var(--line);border-radius:16px;padding:15px;color:var(--text);text-decoration:none;font-weight:800}.toc a span{display:block;color:var(--lemon);font-size:12px;letter-spacing:.12em;text-transform:uppercase}
+
+.rank-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:16px;margin-top:22px}
+.rank-card{position:relative;overflow:hidden}
+.rank-num{position:absolute;top:14px;right:16px;font-size:34px;font-weight:950;color:rgba(247,231,51,.22);line-height:1}
+.stars{display:inline-block;background:rgba(247,231,51,.14);border:1px solid rgba(247,231,51,.45);color:var(--lemon);font-weight:900;border-radius:999px;padding:4px 11px;margin:4px 0 10px}
+.rank-tools{display:flex;gap:11px;flex-wrap:wrap;margin:20px 0}
+.rank-tools input,.rank-tools select{background:#0d1428;color:var(--text);border:1px solid var(--line);border-radius:13px;padding:12px 14px;font-size:15px}
+.rank-tools input{flex:1;min-width:220px}
 @media(max-width:760px){.navlinks{display:none}.hero{padding-top:46px}.lead{font-size:18px}}
 </style>
 </head>
 <body>
 <header><div class="wrap nav">
 <a class="brand" href="#top">UNLIMITED <span>LOCAL AI VIDEO</span></a>
-<nav class="navlinks"><a href="#part1">Truth</a><a href="#part2">Stack</a><a href="#part3">GPU</a><a href="#part4">Install</a><a href="#part5">Workflow</a><a href="#repos">GitHub repos</a><a href="#faq">FAQ</a></nav>
+<nav class="navlinks"><a href="#part1">Truth</a><a href="#part2">Stack</a><a href="#part3">GPU</a><a href="#part4">Install</a><a href="#part5">Workflow</a><a href="#repos">GitHub repos</a><a href="#top30">Top 30</a><a href="#faq">FAQ</a></nav>
 </div></header>
 <main id="top" class="wrap">
 <div class="hero">
@@ -78,6 +86,7 @@ details{background:var(--panel);border:1px solid var(--line);border-radius:16px;
 <a href="#part6"><span>Part 6</span>Automation</a>
 <a href="#part7"><span>Part 7</span>Costs and licenses</a>
 <a href="#repos"><span>Part 8</span>GitHub directory</a>
+<a href="#top30"><span>Part 9</span>Top 30 by stars</a>
 </div>
 </div>
 
@@ -189,6 +198,21 @@ Keep the same main character, outfit, location style and lighting in every visua
 <div class="grid" id="repoGrid"></div>
 </section>
 
+
+<section id="top30"><div class="kicker">Part 9</div><h2>Top 30 video generation repos by GitHub stars</h2>
+<p>Ranked by GitHub stars, snapshot 22 December 2026. Stars move daily, so treat this as a popularity ranking, not a quality guarantee. It mixes video models, agent skills, automation pipelines, editors and talking-head tools. Always check the license, hardware needs and whether a tool runs fully local or calls paid APIs.</p>
+<div class="rank-tools">
+<input id="rankSearch" type="search" placeholder="Search repo, skill or category..." aria-label="Search top 30 repos">
+<select id="rankFilter" aria-label="Filter by category">
+<option value="">All categories</option>
+<option>Model</option><option>Automation</option><option>Agent</option><option>Agent skill</option><option>Editor</option><option>Studio</option><option>Workflow</option><option>Clipping</option><option>Portrait</option><option>Talking head</option><option>Lip sync</option><option>Training</option>
+</select>
+</div>
+<p class="small" id="rankCount"></p>
+<div class="rank-grid" id="top30Grid"></div>
+<div class="note"><strong>How to use this list:</strong> start with one workflow or automation repo, one video model, and one agent skill. Installing all 30 will waste disk space and time. For a local unlimited setup, ComfyUI or WanGP plus Wan, LTX or FramePack is the practical core.</div>
+</section>
+
 <section id="faq"><div class="kicker">FAQ</div><h2>Quick answers</h2>
 <details><summary>Can a local LLM alone make unlimited videos?</summary><p>No. The LLM writes and directs. A video diffusion model creates the moving frames. Voice, captions and assembly complete the pipeline.</p></details>
 <details><summary>What is the easiest first setup?</summary><p>Ollama for scripts, ComfyUI as the interface, one video model that fits your GPU, Piper for voice, faster-whisper for captions and FFmpeg for assembly.</p></details>
@@ -233,6 +257,50 @@ const repos=[
 ['Assembly','','FFmpeg','Join, resize, mix and export the final video.','FFmpeg/FFmpeg']
 ];
 document.getElementById('repoGrid').innerHTML=repos.map(x=>'<article class="card repo"><span class="tag '+x[1]+'">'+x[0]+'</span><h3>'+x[2]+'</h3><p>'+x[3]+'</p><a class="repo-link" href="'+GH+x[4]+'" target="_blank" rel="noopener">Open repo: '+x[4]+'</a></article>').join('');
+
+const top30=[
+[1,'ComfyUI','Comfy-Org/ComfyUI','152,260','Workflow','Node-based local inference engine for image and video models. The control room for most local workflows.'],
+[2,'MoneyPrinterTurbo','harry0703/MoneyPrinterTurbo','150,193','Automation','Topic to finished HD short: script, footage, voice, subtitles, music and rendering. Supports Ollama.'],
+[3,'HyperFrames','heygen-com/hyperframes','111,621','Editor','Open-source AI video editor. Write HTML, render MP4, remake videos with coding agents.'],
+[4,'OpenMontage','OpenMontageInc/OpenMontage','90,253','Agent','Agent video production system: scripting, animation, voiceover, editing and final rendering.'],
+[5,'Open-Generative-AI','Anil-matcha/Open-Generative-AI','39,763','Studio','Self-hosted image and video studio with many models. Check which models need paid API keys.'],
+[6,'MoneyPrinterV2','FujiwaraChoki/MoneyPrinterV2','~32,300','Automation','Automated short-video generation pipeline with AI-generated visuals.'],
+[7,'Pixelle-Video','ATH-MaaS/Pixelle-Video','31,031','Automation','Topic to short video: script, AI visuals, TTS narration, music and composition. Supports ComfyUI.'],
+[8,'Open-Sora','hpcaitech/Open-Sora','30,003','Model','Open Sora-style video generation stack with training and inference framework.'],
+[9,'Toonflow','HBAI-Ltd/Toonflow-app','~25,000','Studio','Short drama and motion comic studio: script, storyboard, assets, image and video generation on a canvas.'],
+[10,'AutoClip','zhouxiaoka/autoclip','24,795','Clipping','Local-first AI clipping tool that turns long videos into shorts with subtitles and covers.'],
+[11,'Brag','latent-spaces/brag','24,666','Agent skill','Agent skill that turns a project you built into a short shareable launch video with one command.'],
+[12,'Wan2.2','Wan-Video/Wan2.2','20,483','Model','Advanced open video models for text-to-video and image-to-video, including a consumer-GPU 5B route.'],
+[13,'LivePortrait','KlingAIResearch/LivePortrait','19,817','Portrait','Bring portraits to life with expressive portrait animation.'],
+[14,'FFmpeg Skill','kajisho5/ffmpeg-skill','18,417','Agent skill','Local video editor skill for coding agents: cut, captions, reframe, loudness and platform exports.'],
+[15,'Wan2.1','Wan-Video/Wan2.1','17,766','Model','Mature Wan video model family with a large LoRA and ComfyUI ecosystem.'],
+[16,'FramePack','lllyasviel/FramePack','17,499','Model','Long image-to-video generation on consumer GPUs, official minimum 6GB VRAM.'],
+[17,'SadTalker','OpenTalker/SadTalker','14,260','Talking head','Audio-driven single-image talking face animation.'],
+[18,'MoneyPrinter','FujiwaraChoki/MoneyPrinter','~14,061','Automation','Automates YouTube Shorts and TikTok video creation from a topic.'],
+[19,'DiffSynth-Studio','modelscope/DiffSynth-Studio','13,524','Training','Diffusion model studio with low-VRAM offload, quantization and LoRA training support.'],
+[20,'ViMax','HKUDS/ViMax','~13,500','Agent','Agentic video generation: director, screenwriter, producer and generator in one framework.'],
+[21,'CogVideo','zai-org/CogVideo','13,419','Model','CogVideoX text-to-video and image-to-video model family.'],
+[22,'WanGP','deepbeepmeep/WanGP','13,319','Workflow','Fast AI video generator for lower-memory GPUs, supporting Wan, LTX, Hunyuan and more.'],
+[23,'Wav2Lip','Rudrabha/Wav2Lip','13,316','Lip sync','Speech-to-lip generation for lip-syncing videos.'],
+[24,'HunyuanVideo','Tencent-Hunyuan/HunyuanVideo','12,957','Model','Tencent systematic framework for large video generation models.'],
+[25,'AnimateDiff','guoyww/AnimateDiff','12,344','Model','AnimateDiff implementation for turning image models into animation workflows.'],
+[26,'Open-Sora-Plan','PKU-YuanGroup/Open-Sora-Plan','12,219','Model','Community Sora-style text-to-video stack with training and inference material.'],
+[27,'NarratoAI','linyqh/NarratoAI','~12,200','Automation','LLM narration scripts plus automated editing, voiceover and subtitles for recap videos.'],
+[28,'LTX-Video','Lightricks/LTX-Video','11,782','Model','Fast Lightricks video model for text-to-video and image-to-video.'],
+[29,'LTX-2','Lightricks/LTX-2','10,768','Model','LTX audio-video generative model inference and LoRA trainer package.'],
+[30,'Cinetic','Leonxlnx/cinetic','9,140','Agent skill','Cinematic launch films and motion design from code, directed by a coding agent.']
+];
+function renderTop30(){
+const q=document.getElementById('rankSearch').value.toLowerCase();
+const cat=document.getElementById('rankFilter').value;
+const rows=top30.filter(x=>(!cat||x[4]===cat)&&(!q||(x[1]+' '+x[2]+' '+x[4]+' '+x[5]).toLowerCase().includes(q)));
+document.getElementById('rankCount').textContent='Showing '+rows.length+' of 30 repos';
+document.getElementById('top30Grid').innerHTML=rows.map(x=>'<article class="card repo rank-card"><div class="rank-num">#'+x[0]+'</div><span class="tag">'+x[4]+'</span><h3>'+x[1]+'</h3><div class="stars">★ '+x[3]+' stars</div><p>'+x[5]+'</p><a class="repo-link" href="'+GH+x[2]+'" target="_blank" rel="noopener">Open repo: '+x[2]+'</a></article>').join('');
+}
+document.getElementById('rankSearch').addEventListener('input',renderTop30);
+document.getElementById('rankFilter').addEventListener('change',renderTop30);
+renderTop30();
+
 const gpuData={
 '6':['6 to 8GB VRAM: start low and patient','Best first route: FramePack for image-to-video, or a small quantized model in ComfyUI at lower resolution. Use short scenes, fewer steps for drafts, and expect waiting time. Your advantage is still real: no credit limit.'],
 '12':['12 to 16GB VRAM: the sweet spot for beginners','Best first route: ComfyUI with a quantized Wan or LTX workflow, or FramePack for longer clips. Draft at 480p to 720p, lock the story first, then render final scenes.'],

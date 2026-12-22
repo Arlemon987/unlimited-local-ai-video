@@ -14,6 +14,7 @@ Live site: https://unlimited-local-ai-video.vercel.app/
 - Part 6: Automation and overnight queues
 - Part 7: Costs, licenses and limits
 - Part 8: Direct GitHub repo directory
+- Part 9: Top 30 video generation repos ranked by GitHub stars (snapshot 22 Dec 2026), with search and category filters
 
 ## Share card
 
