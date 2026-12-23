@@ -31,3 +31,6 @@ The site includes Open Graph and Twitter Card meta tags with a 1200 x 630 cover 
 - FFmpeg: https://github.com/FFmpeg/FFmpeg
 
 Built by LEMONADE, @lemonar777.
+
+## Entry gate
+Visitors complete 3 steps before entering: share the post on X, paste their shared X post link, and follow @lemonar777. Unlock is saved on the device.
